@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenith: Quick Scan concept</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2M2ZjQzMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMuNTIgMy41Mikgc2NhbGUoMC43OCkiPjxwYXRoIGQ9Ik01IDI1LjVhMTEgMTEgMCAwIDEgMjIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIwYzBlIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNC41IiByPSIzLjQiIGZpbGw9IiMwYjBjMGUiLz48L2c+PC9zdmc+Cg==">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0B0D;--text:#ECEDF0;--muted:#A1A3AA;--lime:#C6F432;--line:#24262C;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 Geist,system-ui,sans-serif}
+.wrap{width:min(1040px,100% - 40px);margin-inline:auto}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+header{display:flex;align-items:center;gap:10px;padding:22px 0;font-weight:600}
+header img{width:28px;height:28px}
+.hero{padding:72px 0 56px;text-align:center}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;letter-spacing:-.045em;text-wrap:balance;max-width:13ch;margin:0 auto 22px}
+.lead{color:var(--muted);max-width:46ch;margin:0 auto 36px;font-size:1.1rem}
+form{display:flex;gap:8px;max-width:600px;margin:0 auto;padding:8px;border:1px solid var(--line);border-radius:14px}
+form:focus-within{border-color:var(--muted)}
+input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:1rem 'Geist Mono',monospace;padding:0 12px}
+input:focus-visible{outline:0}
+button,.btn{background:var(--lime);color:var(--bg);border:0;border-radius:8px;padding:13px 22px;font:600 1rem Geist,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.6;cursor:wait}
+.msg{min-height:1.6em;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.report{border-top:1px solid var(--line);padding:56px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
+h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}
+.note{color:var(--muted);font-size:.95rem}
+.gauge{margin-top:28px;max-width:260px}
+.gauge svg{width:100%;display:block;overflow:visible}
+.gauge path{fill:none;stroke-width:2}
+#fill{stroke:var(--lime);stroke-dasharray:100;stroke-dashoffset:100}
+.score{text-align:center;margin-top:-44px;font:2.4rem 'Geist Mono',monospace}
+ul{list-style:none;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+li span{color:var(--muted)}
+.bar{display:block;height:8px;border-radius:4px;background:var(--line);margin:8px 0}
+.bar+.bar{width:60%}
+.scanning .bar{animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.35}}
+.unlock{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.steps{border-top:1px solid var(--line);padding:56px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:s}
+.steps div::before{counter-increment:s;content:counter(s);font-family:'Geist Mono',monospace;color:var(--lime)}
+.steps h3{font-size:1.05rem;margin:8px 0 4px;font-weight:500}
+.steps p,footer{color:var(--muted);font-size:.95rem}
+footer{border-top:1px solid var(--line);padding:28px 0 40px}
+@media(max-width:720px){
+ .hero{padding:40px 0}
+ form{flex-direction:column;border:0;padding:0}
+ input{border:1px solid var(--line);border-radius:8px;padding:14px;flex:none}
+ input:focus-visible{outline:2px solid var(--lime)}
+ .report,.steps{grid-template-columns:1fr;gap:32px;padding:40px 0}
+ li{grid-template-columns:1fr;gap:4px}
+ .unlock .btn{width:100%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZD0iTTUgMjUuNWExMSAxMSAwIDAgMSAyMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjNmY0MzIiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE0LjUiIHI9IjMuNCIgZmlsbD0iI2M2ZjQzMiIvPjwvc3ZnPgo=" alt="">Zenith</header>
+<main>
+<section class="hero">
+ <h1>Built it with AI? See what it missed.</h1>
+ <p class="lead">Check any live page for security, search, accessibility and speed problems. Free, no account needed.</p>
+ <form id="scan" novalidate>
+  <input id="url" inputmode="url" autocomplete="url" placeholder="yoursite.com" aria-label="Website address" aria-describedby="msg">
+  <button id="go">Run Quick Scan</button>
+ </form>
+ <p class="msg" id="msg" role="status"></p>
+ <a href="https://zenith.me.uk/sample-report">See a sample report</a>
+</section>
+
+<section class="report" id="report">
+ <div>
+  <h2 id="title">What your report shows</h2>
+  <p class="note">Layout preview. This concept does not scan real sites.</p>
+  <div class="gauge">
+   <svg viewBox="0 0 200 104" aria-hidden="true">
+    <path d="M4 100a96 96 0 0 1 192 0" stroke="var(--line)"/>
+    <path id="fill" d="M4 100a96 96 0 0 1 192 0" pathLength="100"/>
+    <circle id="dot" cx="4" cy="100" r="5" fill="var(--lime)"/>
+   </svg>
+   <div class="score" aria-label="Score not available in preview">--</div>
+  </div>
+ </div>
+ <div>
+  <ul id="list"></ul>
+  <div class="unlock">
+   <p class="note">See more findings and how to fix them.</p>
+   <a class="btn" href="https://zenith.me.uk">Create free account</a>
+  </div>
+ </div>
+</section>
+
+<section class="steps">
+ <div><h3>Enter your address</h3><p>Paste the link to any live page.</p></div>
+ <div><h3>Read your score</h3><p>The most serious findings come first.</p></div>
+ <div><h3>Fix what matters</h3><p>A free account shows more and how to fix it.</p></div>
+</section>
+</main>
+<footer>Concept by Muskan Noor for Zenith</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('list').innerHTML=['Security','Search','Accessibility','Speed'].map(c=>
+ `<li>${c}<span><i class="bar"></i><i class="bar"></i></span></li>`).join('');
+
+function draw(p){
+ $('fill').style.strokeDashoffset=100-p*100;
+ const a=Math.PI*(1-p);
+ $('dot').setAttribute('cx',100+96*Math.cos(a));
+ $('dot').setAttribute('cy',100-96*Math.sin(a));
+}
+
+$('scan').addEventListener('submit',e=>{
+ e.preventDefault();
+ const raw=$('url').value.trim();
+ let host='';
+ try{host=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw).hostname}catch{}
+ const ok=/\.[a-z]{2,}$/i.test(host);
+ $('url').setAttribute('aria-invalid',!ok);
+ if(!ok){$('msg').textContent='Enter a website address, like yoursite.com';$('url').focus();return}
+
+ $('go').disabled=true;
+ $('msg').textContent='Scanning '+host+' (demo)';
+ $('report').classList.add('scanning');
+ $('report').scrollIntoView();
+ const start=performance.now();
+ (function step(now){
+  const p=Math.max(0,Math.min((now-start)/2400,1));
+  draw(p);
+  if(p<1)return requestAnimationFrame(step);
+  $('go').disabled=false;
+  $('report').classList.remove('scanning');
+  $('title').textContent='Report layout for '+host;
+  $('msg').textContent='Demo complete. No real results were generated.';
+ })(start);
+});
+</script>
+</body>
+</html>
